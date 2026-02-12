@@ -8,7 +8,7 @@
     :root{ --bg:#f3eadf; --ink:#5b4b4b; --line:rgba(80,60,60,.55); }
     *{box-sizing:border-box}
     body{
-      margin:0; min-height:100vh; display:grid; place-items:center;
+      margin:0; min-height:100vh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); display:grid; place-items:center;
       background:#111; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
       color:var(--ink);
     }
@@ -67,7 +67,88 @@
       user-select:none;
     }
     .tap.hidden{display:none}
-  </style>
+  
+/* ===== Responsive tweaks (mobile-first) ===== */
+:root{ --pad: 8%; }
+
+.card{
+  width: min(900px, 92vw);
+}
+
+/* Use fluid type where possible */
+.text{
+  font-size: clamp(15px, 2.2vw, 18px);
+}
+.top{
+  font-size: clamp(16px, 2.6vw, 20px);
+}
+.counter{
+  font-size: clamp(13px, 2.2vw, 16px);
+}
+.counter .time{
+  font-size: clamp(16px, 3.4vw, 20px);
+}
+
+/* Phones in portrait: avoid 16:9 squeezing */
+@media (max-width: 640px){
+  .card{
+    width: 94vw;
+    aspect-ratio: auto;
+    height: min(760px, 88vh);
+    border-radius: 20px;
+  }
+
+  .top{
+    left: 50%;
+    top: 6%;
+    gap: 8px;
+  }
+  .h{ width: 30px; height: 26px; }
+
+  .text{
+    left: var(--pad);
+    top: 14%;
+    width: calc(100% - (var(--pad) * 2));
+    line-height: 1.4;
+  }
+
+  #typing{
+    border-right-width: 1px;
+  }
+
+  .counter{
+    left: var(--pad);
+    bottom: 12%;
+    width: calc(100% - (var(--pad) * 2));
+  }
+
+  .ground{
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 9%;
+  }
+
+  .tap{
+    font-size: 15px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px){
+  .card{
+    height: 84vh;
+  }
+  .text{
+    top: 12%;
+  }
+  .counter{
+    bottom: 11%;
+  }
+}
+
+</style>
 </head>
 <body>
   <div class="card" id="card">
